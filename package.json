@@ -308,7 +308,7 @@
     "watch": "tsc -watch -p .",
     "vscode:prepublish": "npm run compile",
     "package": "vsce package --no-dependencies",
-    "test": "npm run compile && node --test test/"
+    "test": "npm run compile && node --test test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
