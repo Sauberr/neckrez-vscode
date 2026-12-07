@@ -1,0 +1,319 @@
+{
+  "name": "neckrez",
+  "displayName": "Neckrez",
+  "description": "Create and manage Neckrez VPS, GPU and bare metal servers from VS Code: list, SSH, start, stop, rename, delete, balance in the status bar.",
+  "version": "0.1.0",
+  "publisher": "neckrez",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://neckrez.tech/docs/sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sauberr/neckrez-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/Sauberr/neckrez-vscode/issues"
+  },
+  "galleryBanner": {
+    "color": "#0b1220",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "neckrez",
+    "vps",
+    "cloud",
+    "server",
+    "ssh",
+    "gpu",
+    "crypto",
+    "devops"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "neckrez",
+          "title": "Neckrez",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "neckrez": [
+        {
+          "id": "neckrez.servers",
+          "name": "Servers",
+          "icon": "media/activity.svg",
+          "contextualTitle": "Neckrez"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "neckrez.servers",
+        "when": "!neckrez.hasKey",
+        "contents": "Connect your Neckrez account to see and manage your servers.\n[Set API Key](command:neckrez.setApiKey)\nNo key yet? [Create one in the dashboard](command:neckrez.createApiKey). A read-only key is enough to browse; creating and deleting servers needs the deploy and destroy permissions.\n[Read the docs](command:neckrez.openDocs)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "neckrez.setApiKey",
+        "title": "Set API Key",
+        "category": "Neckrez",
+        "icon": "$(key)"
+      },
+      {
+        "command": "neckrez.removeApiKey",
+        "title": "Remove API Key",
+        "category": "Neckrez"
+      },
+      {
+        "command": "neckrez.refresh",
+        "title": "Refresh",
+        "category": "Neckrez",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "neckrez.createServer",
+        "title": "Create Server",
+        "category": "Neckrez",
+        "icon": "$(add)"
+      },
+      {
+        "command": "neckrez.openDashboard",
+        "title": "Open Dashboard",
+        "category": "Neckrez",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "neckrez.createApiKey",
+        "title": "Create API Key in Dashboard",
+        "category": "Neckrez"
+      },
+      {
+        "command": "neckrez.topUp",
+        "title": "Top Up Balance",
+        "category": "Neckrez",
+        "icon": "$(credit-card)"
+      },
+      {
+        "command": "neckrez.openDocs",
+        "title": "Open Docs",
+        "category": "Neckrez"
+      },
+      {
+        "command": "neckrez.ssh",
+        "title": "Connect over SSH",
+        "category": "Neckrez",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "neckrez.copyIp",
+        "title": "Copy IP Address",
+        "category": "Neckrez",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "neckrez.openInDashboard",
+        "title": "Open in Dashboard",
+        "category": "Neckrez"
+      },
+      {
+        "command": "neckrez.start",
+        "title": "Start",
+        "category": "Neckrez",
+        "icon": "$(play)"
+      },
+      {
+        "command": "neckrez.stop",
+        "title": "Stop",
+        "category": "Neckrez",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "neckrez.reboot",
+        "title": "Reboot",
+        "category": "Neckrez",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "neckrez.rename",
+        "title": "Rename…",
+        "category": "Neckrez"
+      },
+      {
+        "command": "neckrez.delete",
+        "title": "Delete…",
+        "category": "Neckrez",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "neckrez.createServer",
+          "when": "view == neckrez.servers && neckrez.hasKey",
+          "group": "navigation@1"
+        },
+        {
+          "command": "neckrez.refresh",
+          "when": "view == neckrez.servers",
+          "group": "navigation@2"
+        },
+        {
+          "command": "neckrez.openDashboard",
+          "when": "view == neckrez.servers",
+          "group": "navigation@3"
+        },
+        {
+          "command": "neckrez.topUp",
+          "when": "view == neckrez.servers && neckrez.hasKey",
+          "group": "more@1"
+        },
+        {
+          "command": "neckrez.setApiKey",
+          "when": "view == neckrez.servers",
+          "group": "more@2"
+        },
+        {
+          "command": "neckrez.removeApiKey",
+          "when": "view == neckrez.servers && neckrez.hasKey",
+          "group": "more@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "neckrez.ssh",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\.running\\.ip/",
+          "group": "inline@1"
+        },
+        {
+          "command": "neckrez.copyIp",
+          "when": "view == neckrez.servers && viewItem =~ /\\.ip$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "neckrez.ssh",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\.running\\.ip/",
+          "group": "1_connect@1"
+        },
+        {
+          "command": "neckrez.copyIp",
+          "when": "view == neckrez.servers && viewItem =~ /\\.ip$/",
+          "group": "1_connect@2"
+        },
+        {
+          "command": "neckrez.openInDashboard",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\./",
+          "group": "1_connect@3"
+        },
+        {
+          "command": "neckrez.start",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\.stopped/",
+          "group": "2_power@1"
+        },
+        {
+          "command": "neckrez.stop",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\.running/",
+          "group": "2_power@2"
+        },
+        {
+          "command": "neckrez.reboot",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\.running/",
+          "group": "2_power@3"
+        },
+        {
+          "command": "neckrez.rename",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\./",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "neckrez.delete",
+          "when": "view == neckrez.servers && viewItem =~ /^server\\./",
+          "group": "4_danger@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "neckrez.ssh",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.copyIp",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.openInDashboard",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.start",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.stop",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.reboot",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.rename",
+          "when": "false"
+        },
+        {
+          "command": "neckrez.delete",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Neckrez",
+      "properties": {
+        "neckrez.apiUrl": {
+          "type": "string",
+          "default": "https://neckrez.tech",
+          "description": "API base URL."
+        },
+        "neckrez.refreshInterval": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "description": "Seconds between refreshes of the server list while the view is open. While a server is changing state it refreshes every 5 seconds."
+        },
+        "neckrez.showBalance": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the prepaid balance in the status bar."
+        },
+        "neckrez.lowBalanceWarning": {
+          "type": "number",
+          "default": 5,
+          "description": "Highlight the balance in the status bar below this many US dollars."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies",
+    "test": "npm run compile && node --test test/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "^5.6.0",
+    "@vscode/vsce": "^3.2.0"
+  }
+}
